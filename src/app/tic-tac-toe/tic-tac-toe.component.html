@@ -1,0 +1,30 @@
+<div class="container">
+    <h1>Tic Tac Toe</h1>
+        <div class="board-container">
+        <div class="cell" 
+        *ngFor="let cell of board; index as i"
+        (click)="makeMove(i)"
+        >
+            {{cell}}
+        </div>
+    </div>
+    <h1 *ngIf="winner">
+        Congratulations, You're a Genius!
+    </h1>
+    <h1 *ngIf="isDraw && !winner">
+        It's a draw!
+    </h1>
+
+    <!-- <div *ngIf="winner || isDraw" 
+        [ngStyle]="{'display': 'flex', 
+        'flex-direction': 'column', 
+        'flex-wrap': 'wrap',
+        'justify-content' : 'center'}"
+    > -->
+        <button *ngIf="winner || isDraw" 
+        [ngStyle]="{'display': 'flex', 
+        'flex-direction': 'column', 
+        'flex-wrap': 'wrap',
+        'justify-content' : 'center'}" class="btn btn-primary" (click)="resetGame()">Reset</button>
+    <!-- </div> -->
+</div>
